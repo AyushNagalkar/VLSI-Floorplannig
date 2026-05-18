@@ -1,0 +1,26 @@
+node: "90nm"
+gate_area_um2: 0.5
+default_utilization: 72
+utilization_by_freq:
+  - max_mhz: 200
+    util: 75
+  - max_mhz: 400
+    util: 68
+  - max_mhz: 9999
+    util: 62
+site_name: "core"
+min_core_margin_um: 25
+default_core_margin_um: 30
+default_aspect_ratio: 1.0
+power_nets:
+  vdd: "VDD"
+  vss: "VSS"
+default_cells:
+  filler: "FILLCELL_X1"
+  well_tap: "TAPCELL_X1"
+  io_filler: "IOFILLER_X1"
+innovus_defaults:
+  floorplan_margin_um: 10
+  ring_width_um: 6
+  ring_spacing_um: 6
+  well_tap_gap_um: 25

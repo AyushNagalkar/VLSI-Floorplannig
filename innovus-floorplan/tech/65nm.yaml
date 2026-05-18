@@ -1,0 +1,26 @@
+node: "65nm"
+gate_area_um2: 0.12
+default_utilization: 70
+utilization_by_freq:
+  - max_mhz: 300
+    util: 72
+  - max_mhz: 600
+    util: 65
+  - max_mhz: 9999
+    util: 58
+site_name: "core7T"
+min_core_margin_um: 20
+default_core_margin_um: 25
+default_aspect_ratio: 1.0
+power_nets:
+  vdd: "VDD"
+  vss: "VSS"
+default_cells:
+  filler: "FILLCELL_X1"
+  well_tap: "TAPCELL_X1"
+  io_filler: "IOFILLER_X1"
+innovus_defaults:
+  floorplan_margin_um: 10
+  ring_width_um: 5
+  ring_spacing_um: 5
+  well_tap_gap_um: 20

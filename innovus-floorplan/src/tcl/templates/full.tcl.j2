@@ -1,0 +1,41 @@
+# Innovus full floorplan setup — {{ design_name }} ({{ tech_node }})
+
+set design "{{ design_name }}"
+set siteName "{{ site_name }}"
+set aspectRatio {{ aspect_ratio }}
+set coreAreaUm2 {{ core_area_um2 }}
+set marginL {{ margin_l_um }}
+set marginB {{ margin_b_um }}
+set marginR {{ margin_r_um }}
+set marginT {{ margin_t_um }}
+set vddNet "{{ power_nets.vdd }}"
+set vssNet "{{ power_nets.vss }}"
+set ringWidth {{ ring_width_um }}
+set ringSpacing {{ ring_spacing_um }}
+set tapCell "{{ well_tap_cell }}"
+set fillerCell "{{ filler_cell }}"
+set ioFillerCell "{{ io_filler_cell }}"
+set tapGap {{ well_tap_gap_um }}
+
+setFpFlowMode -userFlowType floorplan
+
+floorPlan -site $siteName -r $aspectRatio $coreAreaUm2 $marginL $marginB $marginR $marginT
+setPlaceMode -fp {{ utilization_pct }}
+
+globalNetConnect $vddNet -type pgpin -pin $vddNet -inst *
+globalNetConnect $vssNet -type pgpin -pin $vssNet -inst *
+
+addRing -nets [list $vddNet $vssNet] \
+  -type core_rings \
+  -around core \
+  -center 0 \
+  -width $ringWidth \
+  -spacing $ringSpacing \
+  -layer {top bottom left right} \
+  -offset 0
+
+addWellTap -cell $tapCell -cellSite $siteName -prefix WT -gap $tapGap
+
+saveDesign floorplan.enc
+
+puts "Full floorplan setup saved: floorplan.enc"

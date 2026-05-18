@@ -1,0 +1,33 @@
+# Innovus floorplan + power rings — {{ design_name }} ({{ tech_node }})
+
+set design "{{ design_name }}"
+set siteName "{{ site_name }}"
+set aspectRatio {{ aspect_ratio }}
+set coreAreaUm2 {{ core_area_um2 }}
+set marginL {{ margin_l_um }}
+set marginB {{ margin_b_um }}
+set marginR {{ margin_r_um }}
+set marginT {{ margin_t_um }}
+set vddNet "{{ power_nets.vdd }}"
+set vssNet "{{ power_nets.vss }}"
+set ringWidth {{ ring_width_um }}
+set ringSpacing {{ ring_spacing_um }}
+
+setFpFlowMode -userFlowType floorplan
+
+floorPlan -site $siteName -r $aspectRatio $coreAreaUm2 $marginL $marginB $marginR $marginT
+setPlaceMode -fp {{ utilization_pct }}
+
+globalNetConnect $vddNet -type pgpin -pin $vddNet -inst *
+globalNetConnect $vssNet -type pgpin -pin $vssNet -inst *
+
+addRing -nets [list $vddNet $vssNet] \
+  -type core_rings \
+  -around core \
+  -center 0 \
+  -width $ringWidth \
+  -spacing $ringSpacing \
+  -layer {top bottom left right} \
+  -offset 0
+
+puts "Floorplan + power rings complete for $design"

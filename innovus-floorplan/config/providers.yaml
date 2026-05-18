@@ -1,0 +1,27 @@
+active_provider: gemini
+
+providers:
+  gemini:
+    type: gemini
+    model: "gemini-flash-latest"
+    api_key_env: "GEMINI_API_KEY"
+
+  claude:
+    type: openai_compatible
+    base_url: "https://api.anthropic.com/v1"
+    model: "claude-sonnet-4-20250514"
+    api_key_env: "ANTHROPIC_API_KEY"
+    extra_headers:
+      anthropic-version: "2023-06-01"
+
+  deepseek:
+    type: openai_compatible
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    api_key_env: "DEEPSEEK_API_KEY"
+
+  custom:
+    type: openai_compatible
+    base_url: "http://localhost:8001/v1"
+    model: "floorplan-model"
+    api_key_env: "CUSTOM_MODEL_API_KEY"

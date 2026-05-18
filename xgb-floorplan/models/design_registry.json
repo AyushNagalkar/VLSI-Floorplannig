@@ -1,0 +1,364 @@
+{
+  "designs": [
+    {
+      "design_id": "barrel_shifter",
+      "folder": "barrel_shifter",
+      "aliases": [
+        "barrel_shifter"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\barrel_shifter\\barrel_shifter_innovus_20260424_113613_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\barrel_shifter\\barrel_shifter_innovus_20260424_113613_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\barrel_shifter\\barrel_shifter_innovus_20260424_113613_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.65,
+        "aspect_ratio": 0.8,
+        "effort": "low",
+        "objective_score": 0.3531890753159951
+      },
+      "search_space": {
+        "util_grid": [
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 80
+      }
+    },
+    {
+      "design_id": "divider",
+      "folder": "divider",
+      "aliases": [
+        "divider"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\divider\\divider_innovus_20260424_113724_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\divider\\divider_innovus_20260424_113724_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\divider\\divider_innovus_20260424_113724_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.65,
+        "aspect_ratio": 0.8,
+        "effort": "low",
+        "objective_score": 0.3731873772419422
+      },
+      "search_space": {
+        "util_grid": [
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 80
+      }
+    },
+    {
+      "design_id": "fifo",
+      "folder": "fifo",
+      "aliases": [
+        "fifo"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\fifo\\fifo_innovus_20260424_113831_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\fifo\\fifo_innovus_20260424_113831_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\fifo\\fifo_innovus_20260424_113831_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.5,
+        "aspect_ratio": 0.67,
+        "effort": "low",
+        "objective_score": 0.8978909318262297
+      },
+      "search_space": {
+        "util_grid": [
+          0.45,
+          0.45,
+          0.475,
+          0.5,
+          0.5
+        ],
+        "aspect_grid": [
+          0.5,
+          0.67,
+          0.8,
+          1.0,
+          1.25
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 100
+      }
+    },
+    {
+      "design_id": "fifo_sync",
+      "folder": "fifo_sync",
+      "aliases": [
+        "fifo_sync"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\fifo_sync\\fifo_sync_innovus_20260424_114317_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\fifo_sync\\fifo_sync_innovus_20260424_114317_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\fifo_sync\\fifo_sync_innovus_20260424_114317_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.65,
+        "aspect_ratio": 0.8,
+        "effort": "low",
+        "objective_score": 0.3384051829415341
+      },
+      "search_space": {
+        "util_grid": [
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 80
+      }
+    },
+    {
+      "design_id": "fir_filter",
+      "folder": "fir_filter",
+      "aliases": [
+        "fir_filter"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\fir_filter\\fir_filter_innovus_20260424_114350_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\fir_filter\\fir_filter_innovus_20260424_114350_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\fir_filter\\fir_filter_innovus_20260424_114350_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.6,
+        "aspect_ratio": 0.8,
+        "effort": "low",
+        "objective_score": 0.5037750651903005
+      },
+      "search_space": {
+        "util_grid": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 80
+      }
+    },
+    {
+      "design_id": "i2c_controller",
+      "folder": "i2c_controller",
+      "aliases": [
+        "i2c_controller"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\i2c_controller\\i2c_controller_innovus_20260424_114206_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\i2c_controller\\i2c_controller_innovus_20260424_114206_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\i2c_controller\\i2c_controller_innovus_20260424_114206_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.495,
+        "aspect_ratio": 0.5,
+        "effort": "low",
+        "objective_score": 0.5490441881453668
+      },
+      "search_space": {
+        "util_grid": [
+          0.495,
+          0.585,
+          0.675,
+          0.765,
+          0.855
+        ],
+        "aspect_grid": [
+          0.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 20
+      }
+    },
+    {
+      "design_id": "multiplier",
+      "folder": "multiplier",
+      "aliases": [
+        "multiplier"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\multiplier\\multiplier_innovus_20260424_113937_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\multiplier\\multiplier_innovus_20260424_113937_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\multiplier\\multiplier_innovus_20260424_113937_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.765,
+        "aspect_ratio": 0.5,
+        "effort": "low",
+        "objective_score": 0.3817913604917411
+      },
+      "search_space": {
+        "util_grid": [
+          0.495,
+          0.585,
+          0.675,
+          0.765,
+          0.855
+        ],
+        "aspect_grid": [
+          0.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 20
+      }
+    },
+    {
+      "design_id": "spi_controller",
+      "folder": "spi_controller",
+      "aliases": [
+        "spi_controller"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\spi_controller\\spi_controller_innovus_20260424_114039_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\spi_controller\\spi_controller_innovus_20260424_114039_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\spi_controller\\spi_controller_innovus_20260424_114039_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.65,
+        "aspect_ratio": 0.8,
+        "effort": "low",
+        "objective_score": 0.6173202572042534
+      },
+      "search_space": {
+        "util_grid": [
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 80
+      }
+    },
+    {
+      "design_id": "uart",
+      "folder": "uart",
+      "aliases": [
+        "uart"
+      ],
+      "csv_path": "H:\\VLSI\\AI_TCL\\uart\\uart_innovus_20260424_114130_ui_candidate_scores.csv",
+      "tcl_path": "H:\\VLSI\\AI_TCL\\uart\\uart_innovus_20260424_114130_rank1.tcl",
+      "metadata_path": "H:\\VLSI\\AI_TCL\\uart\\uart_innovus_20260424_114130_ui_metadata.json",
+      "rank1": {
+        "target_util": 0.54,
+        "aspect_ratio": 1.8,
+        "effort": "extreme",
+        "objective_score": 0.31613020148691956
+      },
+      "search_space": {
+        "util_grid": [
+          0.54,
+          0.64,
+          0.735,
+          0.83,
+          0.92
+        ],
+        "aspect_grid": [
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          1.8
+        ],
+        "effort_grid": [
+          "low",
+          "medium",
+          "high",
+          "extreme"
+        ],
+        "candidate_count": 100
+      }
+    }
+  ],
+  "design_ids": [
+    "barrel_shifter",
+    "divider",
+    "fifo",
+    "fifo_sync",
+    "fir_filter",
+    "i2c_controller",
+    "multiplier",
+    "spi_controller",
+    "uart"
+  ],
+  "alias_to_design": {
+    "barrel_shifter": "barrel_shifter",
+    "divider": "divider",
+    "fifo": "fifo",
+    "fifo_sync": "fifo_sync",
+    "fir_filter": "fir_filter",
+    "i2c_controller": "i2c_controller",
+    "multiplier": "multiplier",
+    "spi_controller": "spi_controller",
+    "uart": "uart"
+  }
+}

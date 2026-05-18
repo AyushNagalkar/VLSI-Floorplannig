@@ -1,0 +1,19 @@
+# Innovus floorplan TCL — {{ design_name }} ({{ tech_node }})
+# floorPlan -r aspect_ratio core_area_um2 marginL marginB marginR marginT
+
+set design "{{ design_name }}"
+set siteName "{{ site_name }}"
+set aspectRatio {{ aspect_ratio }}
+set coreAreaUm2 {{ core_area_um2 }}
+set marginL {{ margin_l_um }}
+set marginB {{ margin_b_um }}
+set marginR {{ margin_r_um }}
+set marginT {{ margin_t_um }}
+
+setFpFlowMode -userFlowType floorplan
+
+floorPlan -site $siteName -r $aspectRatio $coreAreaUm2 $marginL $marginB $marginR $marginT
+
+setPlaceMode -fp {{ utilization_pct }}
+
+puts "Floorplan: core area ${coreAreaUm2} um2, aspect $aspectRatio, target util {{ utilization_pct }}%"

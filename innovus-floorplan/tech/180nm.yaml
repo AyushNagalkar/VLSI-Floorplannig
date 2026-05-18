@@ -1,0 +1,26 @@
+node: "180nm"
+gate_area_um2: 2.0
+default_utilization: 75
+utilization_by_freq:
+  - max_mhz: 100
+    util: 78
+  - max_mhz: 250
+    util: 72
+  - max_mhz: 9999
+    util: 65
+site_name: "core"
+min_core_margin_um: 30
+default_core_margin_um: 40
+default_aspect_ratio: 1.0
+power_nets:
+  vdd: "VDD"
+  vss: "VSS"
+default_cells:
+  filler: "FILLCELL_X1"
+  well_tap: "TAPCELL_X1"
+  io_filler: "IOFILLER_X1"
+innovus_defaults:
+  floorplan_margin_um: 10
+  ring_width_um: 8
+  ring_spacing_um: 8
+  well_tap_gap_um: 30

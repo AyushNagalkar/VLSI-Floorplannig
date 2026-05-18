@@ -1,0 +1,57 @@
+{
+  "mode": "ui-ai-auto",
+  "design": "uart",
+  "backend": "innovus",
+  "objective_profile": "balanced",
+  "objective_weights": {
+    "WNS": 0.35,
+    "TNS": 0.25,
+    "total_power": 0.2,
+    "postroute_total_overflow": 0.2,
+    "worst_ir_drop": 0.0,
+    "quality_score": 0.0
+  },
+  "top_k": 1,
+  "locks": {
+    "target_util": false,
+    "aspect_ratio": false,
+    "effort": false
+  },
+  "search_space": {
+    "util_grid": [
+      0.54,
+      0.64,
+      0.735,
+      0.83,
+      0.92
+    ],
+    "aspect_grid": [
+      0.8,
+      1.0,
+      1.2,
+      1.5,
+      1.8
+    ],
+    "effort_grid": [
+      "low",
+      "medium",
+      "high",
+      "extreme"
+    ],
+    "candidate_count": 100
+  },
+  "selected": [
+    {
+      "rank": 1,
+      "generated_tcl": "D:\\UST_5\\artifacts\\user_tcl\\uart\\uart_innovus_20260424_114130_rank1.tcl",
+      "target_util": 0.54,
+      "aspect_ratio": 1.8,
+      "effort": "extreme",
+      "objective_score": 0.31613020148691956,
+      "predicted_quality_score": 0.5914488792333213,
+      "confidence": 0.9906223443096506,
+      "ai_score": 0.31524083343206
+    }
+  ],
+  "generated_at": "20260424_114130"
+}

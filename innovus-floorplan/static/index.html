@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovus Floorplan AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Innovus Floorplan AI</h1>
+        <p class="subtitle">Analyze Verilog + SDC, recommend floorplan parameters, generate TCL</p>
+      </div>
+      <div class="header-meta">
+        <span class="badge">180 / 90 / 65 nm</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Design inputs</h2>
+
+        <div class="field-row">
+          <label for="techNode">Technology node</label>
+          <select id="techNode">
+            <option value="180nm">180 nm</option>
+            <option value="90nm">90 nm</option>
+            <option value="65nm" selected>65 nm</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="provider">AI provider</label>
+          <select id="provider"></select>
+        </div>
+
+        <div class="field-row">
+          <label for="verilogFile">Verilog (.v)</label>
+          <input type="file" id="verilogFile" accept=".v,.sv,.verilog" />
+        </div>
+
+        <div class="field-row">
+          <label for="sdcFile">SDC (optional)</label>
+          <input type="file" id="sdcFile" accept=".sdc,.sdc.gz" />
+        </div>
+
+        <button id="analyzeBtn" class="primary">Analyze design</button>
+
+        <div id="analysisSummary" class="summary hidden"></div>
+        <div id="predictionSource" class="summary hidden"></div>
+        <div id="warnings" class="warnings hidden"></div>
+        <div id="reasoning" class="reasoning hidden"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Floorplan parameters</h2>
+
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="designName">Design name</label>
+            <input type="text" id="designName" value="design" />
+          </div>
+          <div class="field-row">
+            <label for="siteName">Site name</label>
+            <input type="text" id="siteName" value="core7T" />
+          </div>
+          <div class="field-row">
+            <label for="dieWidth">Die width (µm)</label>
+            <input type="number" id="dieWidth" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="dieHeight">Die height (µm)</label>
+            <input type="number" id="dieHeight" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="coreWidth">Core width (µm)</label>
+            <input type="number" id="coreWidth" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="coreHeight">Core height (µm)</label>
+            <input type="number" id="coreHeight" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="coreMargin">Core margin (µm)</label>
+            <input type="number" id="coreMargin" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="utilization">Utilization (%)</label>
+            <input type="number" id="utilization" step="0.1" min="40" max="90" />
+          </div>
+          <div class="field-row">
+            <label for="aspectRatio">Aspect ratio</label>
+            <input type="number" id="aspectRatio" step="0.01" min="0.5" max="3" />
+          </div>
+          <div class="field-row">
+            <label for="vddNet">VDD net</label>
+            <input type="text" id="vddNet" value="VDD" />
+          </div>
+          <div class="field-row">
+            <label for="vssNet">VSS net</label>
+            <input type="text" id="vssNet" value="VSS" />
+          </div>
+          <div class="field-row">
+            <label for="ringWidth">Ring width (µm)</label>
+            <input type="number" id="ringWidth" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="ringSpacing">Ring spacing (µm)</label>
+            <input type="number" id="ringSpacing" step="0.1" />
+          </div>
+          <div class="field-row">
+            <label for="fillerCell">Filler cell</label>
+            <input type="text" id="fillerCell" />
+          </div>
+          <div class="field-row">
+            <label for="wellTapCell">Well-tap cell</label>
+            <input type="text" id="wellTapCell" />
+          </div>
+          <div class="field-row">
+            <label for="ioFillerCell">IO filler cell</label>
+            <input type="text" id="ioFillerCell" />
+          </div>
+          <div class="field-row">
+            <label for="wellTapGap">Well-tap gap (µm)</label>
+            <input type="number" id="wellTapGap" step="1" />
+          </div>
+        </div>
+
+        <div id="metrics" class="metrics hidden"></div>
+
+        <button id="generateBtn" class="primary">Generate TCL scripts</button>
+      </section>
+
+      <section class="panel full-width">
+        <h2>Generated TCL</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="basic">Basic floorplan</button>
+          <button class="tab" data-tab="power">Power rings</button>
+          <button class="tab" data-tab="full">Full setup</button>
+          <button class="tab" data-tab="placement">XGB / AI_TCL placement</button>
+        </div>
+        <pre id="tclOutput" class="tcl-output">Upload Verilog, analyze, then generate TCL.</pre>
+        <button id="downloadBtn" class="secondary hidden">Download active script</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

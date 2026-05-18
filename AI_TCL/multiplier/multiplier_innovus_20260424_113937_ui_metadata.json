@@ -1,0 +1,53 @@
+{
+  "mode": "ui-ai-auto",
+  "design": "multiplier",
+  "backend": "innovus",
+  "objective_profile": "balanced",
+  "objective_weights": {
+    "WNS": 0.35,
+    "TNS": 0.25,
+    "total_power": 0.2,
+    "postroute_total_overflow": 0.2,
+    "worst_ir_drop": 0.0,
+    "quality_score": 0.0
+  },
+  "top_k": 1,
+  "locks": {
+    "target_util": false,
+    "aspect_ratio": false,
+    "effort": false
+  },
+  "search_space": {
+    "util_grid": [
+      0.495,
+      0.585,
+      0.675,
+      0.765,
+      0.855
+    ],
+    "aspect_grid": [
+      0.5
+    ],
+    "effort_grid": [
+      "low",
+      "medium",
+      "high",
+      "extreme"
+    ],
+    "candidate_count": 20
+  },
+  "selected": [
+    {
+      "rank": 1,
+      "generated_tcl": "D:\\UST_5\\artifacts\\user_tcl\\multiplier\\multiplier_innovus_20260424_113937_rank1.tcl",
+      "target_util": 0.765,
+      "aspect_ratio": 0.5,
+      "effort": "low",
+      "objective_score": 0.3817913604917411,
+      "predicted_quality_score": 0.6973761476276052,
+      "confidence": 0.9843764469664169,
+      "ai_score": 0.3800018792212191
+    }
+  ],
+  "generated_at": "20260424_113937"
+}
