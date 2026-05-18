@@ -26,10 +26,21 @@ const fields = {
   wellTapGap: document.getElementById("wellTapGap"),
 };
 
+async function parseApiResponse(res) {
+  const text = await res.text();
+  try {
+    return { data: JSON.parse(text), ok: res.ok, status: res.status };
+  } catch {
+    throw new Error(
+      text.slice(0, 200) || `Server error (${res.status})`
+    );
+  }
+}
+
 async function loadProviders() {
   const select = document.getElementById("provider");
-  const res = await fetch("/api/providers");
-  const data = await res.json();
+  const { data, ok } = await parseApiResponse(await fetch("/api/providers"));
+  if (!ok) throw new Error(data.detail || "Failed to load providers");
   select.innerHTML = "";
   for (const p of data.providers) {
     const opt = document.createElement("option");
@@ -211,9 +222,13 @@ document.getElementById("analyzeBtn").addEventListener("click", async () => {
   btn.textContent = "Analyzing…";
 
   try {
-    const res = await fetch("/api/analyze", { method: "POST", body: form });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Analysis failed");
+    const { data, ok } = await parseApiResponse(
+      await fetch("/api/analyze", { method: "POST", body: form })
+    );
+    if (!ok) {
+      const msg = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail);
+      throw new Error(msg || "Analysis failed");
+    }
 
     state.xgbPrediction = data.xgb_prediction || null;
     state.predictionSource = data.prediction_source || "ai_full";
@@ -236,16 +251,20 @@ document.getElementById("generateBtn").addEventListener("click", async () => {
   btn.textContent = "Generating…";
 
   try {
-    const res = await fetch("/api/generate-tcl-from-form", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        params: collectParams(),
-        xgb_prediction: state.xgbPrediction,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(JSON.stringify(data.detail || data));
+    const { data, ok } = await parseApiResponse(
+      await fetch("/api/generate-tcl-from-form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          params: collectParams(),
+          xgb_prediction: state.xgbPrediction,
+        }),
+      })
+    );
+    if (!ok) {
+      const msg = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail);
+      throw new Error(msg || "TCL generation failed");
+    }
 
     state.scripts = data;
     if (state.xgbPrediction && data.placement) {
@@ -283,4 +302,4 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-loadProviders();
+loadProviders().catch((err) => console.error("Providers:", err.message));

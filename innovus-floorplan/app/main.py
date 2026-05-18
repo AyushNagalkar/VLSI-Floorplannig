@@ -3,8 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
@@ -21,12 +22,30 @@ STATIC_DIR = APP_ROOT / "static"
 app = FastAPI(title="Innovus Floorplan AI", version="1.0.0")
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(_request: Request, exc: RequestValidationError):
+    return JSONResponse(status_code=422, content={"detail": exc.errors()})
+
+
+@app.exception_handler(Exception)
+async def unhandled_error_handler(_request: Request, exc: Exception):
+    if isinstance(exc, HTTPException):
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
+
+
 @app.get("/api/health")
 def health() -> dict:
+    designs: list[str] = []
+    try:
+        if xgb_bridge.xgb_available():
+            designs = xgb_bridge.list_trained_designs()
+    except Exception:
+        designs = []
     return {
         "status": "ok",
         "xgb_ready": xgb_bridge.xgb_available(),
-        "trained_designs": xgb_bridge.list_trained_designs(),
+        "trained_designs": designs,
     }
 
 
@@ -85,6 +104,8 @@ async def analyze(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
     return result.model_dump()
 
@@ -111,7 +132,10 @@ def xgb_trained_designs() -> dict:
 
 @app.post("/api/generate-tcl-from-form")
 def generate_tcl_from_form(body: GenerateTclRequest) -> dict:
-    scripts = generate_tcl(body)
+    try:
+        scripts = generate_tcl(body)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
     return scripts.model_dump()
 
 

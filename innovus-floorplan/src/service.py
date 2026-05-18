@@ -84,8 +84,15 @@ def analyze_design(
         prediction_source=prediction_source,
         matched_training_design=matched_design,
         xgb_prediction=xgb_prediction,
-        trained_designs=xgb_bridge.list_trained_designs(),
+        trained_designs=_safe_trained_designs(),
     )
+
+
+def _safe_trained_designs() -> list[str]:
+    try:
+        return xgb_bridge.list_trained_designs()
+    except Exception:
+        return []
 
 
 def generate_tcl(request: GenerateTclRequest) -> TclScriptSet:

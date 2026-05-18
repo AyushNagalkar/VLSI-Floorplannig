@@ -4,7 +4,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-VLSI_ROOT = Path(__file__).resolve().parents[3]
+def _repo_root() -> Path:
+    """Repo root = parent of innovus-floorplan (works locally and on Render)."""
+    innovus_root = Path(__file__).resolve().parents[2]
+    sibling = innovus_root.parent / "xgb-floorplan"
+    if sibling.is_dir():
+        return innovus_root.parent
+    return innovus_root.parent
+
+
+VLSI_ROOT = _repo_root()
 XGB_ROOT = VLSI_ROOT / "xgb-floorplan"
 MODELS_DIR = XGB_ROOT / "models"
 
@@ -42,7 +51,10 @@ def predict_for_design(design_id: str) -> dict[str, Any]:
 def list_trained_designs() -> list[str]:
     if not xgb_available():
         return []
-    return _predictor().list_trained_designs()
+    try:
+        return _predictor().list_trained_designs()
+    except Exception:
+        return []
 
 
 def render_placement_tcl(params: FloorplanParams) -> str:
